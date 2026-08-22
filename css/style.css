@@ -1,0 +1,700 @@
+/* ===== グローバルスタイル ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+#app {
+    max-width: 900px;
+    margin: 0 auto;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== タイポグラフィ ===== */
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #ffffff;
+    text-align: center;
+}
+
+h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #ffffff;
+    text-align: center;
+}
+
+h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: #e0e0e0;
+}
+
+p {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: #b0b0b0;
+    text-align: center;
+}
+
+/* ===== メソッド選択フェーズ ===== */
+.method-selection-phase {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.method-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 40px 0;
+}
+
+.method-card {
+    background-color: #2a2a2a;
+    border: 2px solid #404040;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.method-card:hover {
+    background-color: #333333;
+    border-color: #0088ff;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 136, 255, 0.2);
+}
+
+.method-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.method-card p {
+    font-size: 0.95rem;
+    color: #a0a0a0;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+    .method-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== セットアップフェーズ ===== */
+.setup-phase {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.input-section {
+    display: flex;
+    gap: 10px;
+    margin: 30px 0;
+    justify-content: center;
+}
+
+.input-section input {
+    flex: 1;
+    max-width: 400px;
+    padding: 12px 15px;
+    background-color: #2a2a2a;
+    border: 2px solid #404040;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.input-section input:focus {
+    outline: none;
+    border-color: #0088ff;
+    box-shadow: 0 0 10px rgba(0, 136, 255, 0.3);
+}
+
+.input-section button {
+    padding: 12px 30px;
+    background-color: #0088ff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.input-section button:hover {
+    background-color: #0066cc;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 136, 255, 0.4);
+}
+
+/* ===== アイコンリスト ===== */
+.icon-list-section {
+    margin: 30px 0;
+    padding: 20px;
+    background-color: #2a2a2a;
+    border-radius: 12px;
+    border: 1px solid #404040;
+}
+
+.icon-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+    margin: 15px 0;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.icon-list.scrollable {
+    max-height: 400px;
+}
+
+.icon-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background-color: #1a1a1a;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #404040;
+    transition: all 0.3s ease;
+}
+
+.icon-item:hover {
+    background-color: #333333;
+    border-color: #0088ff;
+}
+
+.icon-index {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background-color: #0088ff;
+    color: white;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+.icon-value {
+    font-size: 1.2rem;
+    flex-grow: 1;
+}
+
+.remove-btn {
+    padding: 5px 10px;
+    background-color: #ff4444;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.remove-btn:hover {
+    background-color: #cc0000;
+    transform: translateY(-2px);
+}
+
+.icon-count {
+    text-align: right;
+    font-size: 0.9rem;
+    color: #808080;
+    margin-top: 10px;
+}
+
+/* ===== アイコンプール ===== */
+.pool-section {
+    margin: 30px 0;
+    padding: 20px;
+    background-color: #2a2a2a;
+    border-radius: 12px;
+    border: 1px solid #404040;
+}
+
+.icon-pool {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+    justify-content: center;
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.pool-icon {
+    padding: 10px 15px;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    border: 2px solid #404040;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 50px;
+    text-align: center;
+}
+
+.pool-icon:hover {
+    background-color: #333333;
+    border-color: #0088ff;
+    transform: scale(1.1);
+}
+
+.pool-icon.selected {
+    background-color: #0088ff;
+    border-color: #0088ff;
+    color: white;
+    box-shadow: 0 0 15px rgba(0, 136, 255, 0.5);
+}
+
+/* ===== 予想セクション ===== */
+.guess-section {
+    margin: 30px 0;
+    padding: 20px;
+    background-color: #2a2a2a;
+    border-radius: 12px;
+    border: 1px solid #404040;
+}
+
+.answer-section {
+    margin: 30px 0;
+    padding: 20px;
+    background-color: #2a2a2a;
+    border-radius: 12px;
+    border: 1px solid #404040;
+}
+
+/* ===== ボタングループ ===== */
+.button-group {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-copy {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 150px;
+}
+
+.btn-primary {
+    background-color: #0088ff;
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: #0066cc;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 136, 255, 0.4);
+}
+
+.btn-primary:disabled {
+    background-color: #404040;
+    color: #808080;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.btn-secondary {
+    background-color: #404040;
+    color: #e0e0e0;
+}
+
+.btn-secondary:hover {
+    background-color: #505050;
+    transform: translateY(-2px);
+}
+
+.btn-copy {
+    background-color: #00aa44;
+    color: white;
+}
+
+.btn-copy:hover {
+    background-color: #008833;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 170, 68, 0.4);
+}
+
+/* ===== ゲームプレイフェーズ ===== */
+.gameplay-phase {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* ===== 判定結果フェーズ ===== */
+.result-phase {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.result-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    background-color: #2a2a2a;
+    border-radius: 12px;
+    border: 1px solid #404040;
+    transition: all 0.3s ease;
+}
+
+.result-item:hover {
+    background-color: #333333;
+}
+
+.result-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+}
+
+.result-badge.correct {
+    background-color: #00aa44;
+    box-shadow: 0 0 15px rgba(0, 170, 68, 0.5);
+}
+
+.result-badge.partial {
+    background-color: #ffaa00;
+    box-shadow: 0 0 15px rgba(255, 170, 0, 0.5);
+}
+
+.result-badge.wrong {
+    background-color: #ff4444;
+    box-shadow: 0 0 15px rgba(255, 68, 68, 0.5);
+}
+
+.result-info {
+    background-color: #2a2a2a;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #404040;
+    margin: 20px 0;
+}
+
+.result-info p {
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-weight: bold;
+    color: white;
+    font-size: 0.8rem;
+}
+
+.badge.correct {
+    background-color: #00aa44;
+}
+
+.badge.partial {
+    background-color: #ffaa00;
+}
+
+.badge.wrong {
+    background-color: #ff4444;
+}
+
+/* ===== クリアフェーズ ===== */
+.clear-phase {
+    animation: slideUp 0.5s ease-in-out;
+    text-align: center;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.score-display {
+    background: linear-gradient(135deg, #0088ff, #00aa44);
+    padding: 40px;
+    border-radius: 16px;
+    margin: 30px 0;
+    box-shadow: 0 10px 40px rgba(0, 136, 255, 0.3);
+}
+
+.score-display h3 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.score-number {
+    font-size: 3rem;
+    font-weight: bold;
+    color: white;
+    margin: 0;
+}
+
+.attempt-history {
+    background-color: #2a2a2a;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #404040;
+    margin: 30px 0;
+}
+
+.history-list {
+    display: grid;
+    gap: 10px;
+    margin: 15px 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: #1a1a1a;
+    border-radius: 8px;
+    border: 1px solid #404040;
+}
+
+.history-number {
+    font-weight: 600;
+    color: #0088ff;
+    min-width: 70px;
+}
+
+.result-summary {
+    display: flex;
+    gap: 8px;
+}
+
+.result-summary .result-badge {
+    width: 30px;
+    height: 30px;
+    font-size: 1rem;
+}
+
+/* ===== シェアフェーズ ===== */
+.share-phase {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.url-display {
+    display: flex;
+    gap: 10px;
+    margin: 30px 0;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.url-display input {
+    flex: 1;
+    max-width: 600px;
+    padding: 12px 15px;
+    background-color: #2a2a2a;
+    border: 2px solid #404040;
+    border-radius: 8px;
+    color: #e0e0e0;
+    font-size: 0.9rem;
+    word-break: break-all;
+}
+
+.share-note {
+    background-color: #2a2a2a;
+    border-left: 4px solid #0088ff;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.share-note p {
+    text-align: center;
+    margin: 0;
+    color: #0088ff;
+}
+
+/* ===== スクロールバー ===== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background-color: #2a2a2a;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #404040;
+    border-radius: 10px;
+    transition: background-color 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #505050;
+}
+
+/* ===== レスポンシブ ===== */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .input-section {
+        flex-direction: column;
+    }
+
+    .input-section input {
+        max-width: 100%;
+    }
+
+    .icon-list {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    }
+
+    .result-grid {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-copy {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .score-number {
+        font-size: 2.5rem;
+    }
+
+    .url-display input {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.2rem;
+    }
+
+    p {
+        font-size: 0.9rem;
+    }
+
+    .icon-list {
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+        gap: 5px;
+    }
+
+    .icon-pool {
+        gap: 5px;
+    }
+
+    .pool-icon {
+        padding: 8px 10px;
+        min-width: 40px;
+        font-size: 1rem;
+    }
+
+    .input-section input {
+        font-size: 16px;
+    }
+
+    .score-number {
+        font-size: 2rem;
+    }
+
+    .button-group {
+        gap: 10px;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-copy {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
