@@ -1,0 +1,35 @@
+{
+  "name": "icon-guess-game",
+  "version": "1.0.0",
+  "description": "ブラウザで遊べるインタラクティブなアイコン正誤判定ゲーム",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "npx http-server",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "game",
+    "icon",
+    "guess",
+    "puzzle",
+    "browser",
+    "interactive",
+    "japanese"
+  ],
+  "author": "kojo327",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kojo327/icon-guess-game.git"
+  },
+  "homepage": "https://github.com/kojo327/icon-guess-game#readme",
+  "bugs": {
+    "url": "https://github.com/kojo327/icon-guess-game/issues"
+  },
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "devDependencies": {},
+  "dependencies": {}
+}
